@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>שחר ונדלוביץ׳ | עריכה אקדמית מקצועית</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #faf9f6;
+    --accent: #1e5a8a;
+    --accent-light: #e8f1f8;
+    --accent-dark: #164a73;
+    --slate: #64748b;
+    --slate-light: #94a3b8;
+    --border: #e2e0db;
+    --card-bg: #ffffff;
+    --gradient-main: linear-gradient(135deg, #1e5a8a 0%, #2a7ab5 100%);
+    --shadow-md: 0 8px 30px rgba(26,26,46,0.08);
+    --shadow-lg: 0 20px 60px rgba(26,26,46,0.12);
+    --shadow-glow: 0 0 40px rgba(30,90,138,0.15);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    opacity: 0.02;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+nav {
+position: fixed; top: 0; width: 100%; z-index: 100;
+padding: 1rem 2rem;
+backdrop-filter: blur(20px);
+background: rgba(250,249,246,0.88);
+border-bottom: 1px solid var(–border);
+}
+.nav-inner {
+max-width: 1100px; margin: 0 auto;
+display: flex; justify-content: space-between; align-items: center;
+}
+.logo {
+font-family: ‘Rubik’, sans-serif; font-weight: 700; font-size: 1.3rem;
+color: var(–ink); text-decoration: none;
+}
+.logo span { color: var(–accent); }
+.nav-links {
+display: flex; gap: 2rem; list-style: none; align-items: center;
+}
+.nav-links a {
+text-decoration: none; color: var(–slate); font-weight: 500;
+font-size: 0.9rem; transition: color 0.2s; position: relative;
+}
+.nav-links a:hover { color: var(–ink); }
+.nav-links a::after {
+content: ‘’; position: absolute; bottom: -4px; right: 0;
+width: 0; height: 2px; background: var(–accent); transition: width 0.3s ease;
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+background: var(–gradient-main) !important; color: white !important;
+padding: 0.5rem 1.4rem; border-radius: 8px; font-weight: 600;
+transition: transform 0.2s, box-shadow 0.2s !important;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: var(–shadow-glow) !important; }
+.nav-cta::after { display: none !important; }
+.mobile-menu-btn {
+display: none; background: none; border: none; cursor: pointer; padding: 0.5rem;
+}
+.mobile-menu-btn span {
+display: block; width: 24px; height: 2px; background: var(–ink); margin: 6px 0;
+}
+
+.hero {
+min-height: 100vh; display: flex; align-items: center;
+padding: 8rem 2rem 4rem; position: relative;
+}
+.hero::after {
+content: ‘’; position: absolute; top: 0; left: 0; width: 45%; height: 100%;
+background: radial-gradient(ellipse at 20% 50%, rgba(30,90,138,0.05) 0%, transparent 70%);
+pointer-events: none;
+}
+.hero-inner {
+max-width: 1100px; margin: 0 auto; width: 100%;
+display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; align-items: center;
+}
+.hero-tag {
+display: inline-flex; align-items: center; gap: 0.5rem;
+background: var(–accent-light); color: var(–accent);
+padding: 0.4rem 1rem; border-radius: 50px;
+font-size: 0.85rem; font-weight: 600; margin-bottom: 1.5rem;
+animation: fadeInUp 0.6s ease both;
+}
+.hero-tag::before {
+content: ‘’; width: 8px; height: 8px; background: var(–accent);
+border-radius: 50%; animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+.hero h1 {
+font-family: ‘Rubik’, sans-serif;
+font-size: clamp(2.4rem, 5vw, 3.6rem);
+font-weight: 700; line-height: 1.2; letter-spacing: -0.02em;
+margin-bottom: 1.5rem; animation: fadeInUp 0.6s ease 0.1s both;
+}
+.hero h1 em {
+font-style: normal;
+background: var(–gradient-main);
+-webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero-desc {
+font-size: 1.15rem; color: var(–slate); max-width: 520px;
+margin-bottom: 2.5rem; animation: fadeInUp 0.6s ease 0.2s both;
+}
+.hero-actions {
+display: flex; gap: 1rem; flex-wrap: wrap;
+animation: fadeInUp 0.6s ease 0.3s both;
+}
+.btn {
+display: inline-flex; align-items: center; gap: 0.5rem;
+padding: 0.9rem 2rem; border-radius: 10px;
+font-family: ‘Heebo’, sans-serif; font-size: 1rem; font-weight: 600;
+text-decoration: none; cursor: pointer; border: none; transition: all 0.25s ease;
+}
+.btn-primary {
+background: var(–gradient-main); color: white;
+box-shadow: 0 4px 15px rgba(30,90,138,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(30,90,138,0.4); }
+.btn-secondary { background: var(–card-bg); color: var(–ink); border: 1.5px solid var(–border); }
+.btn-secondary:hover { border-color: var(–accent); color: var(–accent); }
+
+.hero-visual { animation: fadeInUp 0.8s ease 0.4s both; position: relative; }
+.trust-card {
+background: var(–card-bg); border-radius: 20px; padding: 2.5rem;
+box-shadow: var(–shadow-lg); border: 1px solid var(–border);
+position: relative; overflow: hidden;
+}
+.trust-card::before {
+content: ‘’; position: absolute; top: 0; right: 0; left: 0;
+height: 4px; background: var(–gradient-main);
+}
+.trust-item { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem 0; }
+.trust-item:not(:last-child) { border-bottom: 1px solid var(–border); }
+.trust-icon {
+width: 42px; height: 42px; background: var(–accent-light); border-radius: 10px;
+display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(–accent);
+}
+.trust-text h4 { font-family: ‘Rubik’, sans-serif; font-size: 0.95rem; font-weight: 600; margin-bottom: 0.15rem; }
+.trust-text p { font-size: 0.82rem; color: var(–slate); }
+.float-badge {
+position: absolute; bottom: -18px; left: -15px;
+background: var(–ink); color: white; padding: 0.7rem 1.3rem;
+border-radius: 12px; font-size: 0.85rem; font-weight: 600;
+box-shadow: var(–shadow-md); animation: float 3s ease-in-out infinite;
+}
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+section { padding: 6rem 2rem; }
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-tag {
+display: inline-block; background: var(–accent-light); color: var(–accent);
+padding: 0.3rem 1rem; border-radius: 50px;
+font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem;
+}
+.section-header h2 {
+font-family: ‘Rubik’, sans-serif;
+font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1rem;
+}
+.section-header p { color: var(–slate); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+.services-grid {
+max-width: 1100px; margin: 0 auto;
+display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;
+}
+.service-card {
+background: var(–card-bg); border-radius: 16px; padding: 2rem;
+border: 1px solid var(–border); transition: all 0.35s ease;
+position: relative; overflow: hidden;
+}
+.service-card::before {
+content: ‘’; position: absolute; top: 0; right: 0; left: 0; height: 3px;
+background: var(–gradient-main); transform: scaleX(0);
+transform-origin: right; transition: transform 0.35s ease;
+}
+.service-card:hover { transform: translateY(-4px); box-shadow: var(–shadow-lg); border-color: transparent; }
+.service-card:hover::before { transform: scaleX(1); }
+.service-icon {
+width: 48px; height: 48px; background: var(–accent-light); border-radius: 12px;
+display: flex; align-items: center; justify-content: center;
+margin-bottom: 1.2rem; transition: background 0.3s;
+}
+.service-card:hover .service-icon { background: var(–gradient-main); }
+.service-card:hover .service-icon svg { stroke: white; }
+.service-card h3 { font-family: ‘Rubik’, sans-serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 0.5rem; }
+.service-card p { color: var(–slate); font-size: 0.9rem; line-height: 1.7; }
+
+.testimonials {
+background: var(–ink); color: white; position: relative; overflow: hidden;
+}
+.testimonials::before {
+content: ‘’; position: absolute; top: -50%; left: -20%; width: 60%; height: 200%;
+background: radial-gradient(ellipse, rgba(30,90,138,0.15), transparent 60%);
+pointer-events: none;
+}
+.testimonials .section-tag { background: rgba(30,90,138,0.2); color: #6db3e0; }
+.testimonials .section-header h2 { color: white; }
+.testimonials .section-header p { color: var(–slate-light); }
+.testimonials-grid {
+max-width: 1100px; margin: 0 auto;
+display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;
+}
+.testimonial-card {
+background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+border-radius: 16px; padding: 2rem; transition: all 0.3s ease;
+}
+.testimonial-card:hover { background: rgba(255,255,255,0.09); transform: translateY(-3px); }
+.stars { display: flex; gap: 3px; margin-bottom: 1rem; }
+.star { color: #f5b942; font-size: 1rem; }
+.testimonial-text {
+font-size: 0.95rem; line-height: 1.8; color: rgba(255,255,255,0.85);
+margin-bottom: 1.5rem; font-style: italic;
+}
+.testimonial-text::before {
+content: ‘”’; font-family: ‘Rubik’, sans-serif; font-size: 3rem;
+color: var(–accent); line-height: 0; position: relative; top: 15px;
+margin-left: 5px; opacity: 0.4;
+}
+.testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+.author-avatar {
+width: 42px; height: 42px; border-radius: 50%; background: var(–gradient-main);
+display: flex; align-items: center; justify-content: center;
+font-family: ‘Rubik’, sans-serif; font-weight: 700; font-size: 1rem; color: white;
+}
+.author-info strong { display: block; font-size: 0.9rem; color: white; }
+.author-info span { font-size: 0.78rem; color: var(–slate-light); }
+
+.process-grid { max-width: 800px; margin: 0 auto; }
+.process-step {
+display: grid; grid-template-columns: 56px 1fr; gap: 1.5rem;
+padding: 1.8rem 0; position: relative;
+}
+.process-step:not(:last-child)::after {
+content: ‘’; position: absolute; top: 58px; right: 28px;
+width: 2px; height: calc(100% - 36px);
+background: linear-gradient(to bottom, var(–accent), var(–border));
+}
+.step-num {
+width: 52px; height: 52px; background: var(–gradient-main); border-radius: 14px;
+display: flex; align-items: center; justify-content: center; color: white;
+font-family: ‘Rubik’, sans-serif; font-size: 1.2rem; font-weight: 700;
+position: relative; z-index: 1;
+}
+.step-content h3 { font-family: ‘Rubik’, sans-serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem; }
+.step-content p { color: var(–slate); font-size: 0.92rem; }
+
+.pricing-box {
+max-width: 650px; margin: 0 auto; background: var(–card-bg); border-radius: 20px;
+padding: 2.5rem; border: 1px solid var(–border); box-shadow: var(–shadow-md); text-align: center;
+}
+.pricing-box h3 { font-family: ‘Rubik’, sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+.pricing-box > p { color: var(–slate); font-size: 0.95rem; margin-bottom: 1.5rem; }
+.pricing-features { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-bottom: 2rem; }
+.pricing-feature {
+display: inline-flex; align-items: center; gap: 0.4rem;
+background: var(–accent-light); color: var(–accent);
+padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.85rem; font-weight: 500;
+}
+.pricing-feature svg { width: 16px; height: 16px; stroke: var(–accent); }
+
+.cta-section { background: var(–paper); padding: 4rem 2rem 6rem; }
+.cta-box {
+max-width: 700px; margin: 0 auto; background: var(–gradient-main);
+border-radius: 24px; padding: 3.5rem; text-align: center; color: white;
+position: relative; overflow: hidden; box-shadow: 0 20px 60px rgba(30,90,138,0.25);
+}
+.cta-box::before {
+content: ‘’; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.08), transparent 50%);
+pointer-events: none;
+}
+.cta-box h2 {
+font-family: ‘Rubik’, sans-serif; font-size: clamp(1.5rem, 3vw, 2.1rem);
+font-weight: 700; margin-bottom: 0.8rem; position: relative;
+}
+.cta-box p { font-size: 1.05rem; opacity: 0.9; margin-bottom: 2rem; position: relative; }
+.cta-buttons { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; position: relative; }
+.btn-white {
+background: white; color: var(–accent); padding: 0.9rem 2.2rem; border-radius: 10px;
+font-family: ‘Heebo’, sans-serif; font-size: 1rem; font-weight: 700;
+text-decoration: none; transition: all 0.25s ease;
+display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+.btn-outline-white {
+background: transparent; color: white; padding: 0.9rem 2.2rem; border-radius: 10px;
+border: 2px solid rgba(255,255,255,0.4); font-family: ‘Heebo’, sans-serif;
+font-size: 1rem; font-weight: 600; text-decoration: none; transition: all 0.25s ease;
+display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.btn-outline-white:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+footer {
+background: var(–ink); color: var(–slate-light); padding: 2.5rem 2rem;
+text-align: center; font-size: 0.85rem;
+}
+footer a { color: #6db3e0; text-decoration: none; }
+.footer-contact { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.footer-contact a { display: inline-flex; align-items: center; gap: 0.4rem; }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+.nav-links { display: none; }
+.mobile-menu-btn { display: block; }
+.nav-links.open {
+display: flex; flex-direction: column; position: absolute;
+top: 100%; right: 0; left: 0; background: var(–paper);
+padding: 1.5rem 2rem; border-bottom: 1px solid var(–border); gap: 1rem;
+}
+.hero-inner { grid-template-columns: 1fr; text-align: center; }
+.hero-desc { margin: 0 auto 2rem; }
+.hero-actions { justify-content: center; }
+.hero-visual { order: -1; }
+.float-badge { left: auto; right: -10px; }
+.services-grid, .testimonials-grid { grid-template-columns: 1fr; }
+.cta-box { padding: 2.5rem 1.5rem; }
+.cta-buttons { flex-direction: column; align-items: center; }
+.pricing-features { flex-direction: column; align-items: center; }
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">שחר ונדלוביץ׳<span>.</span></a>
+    <button class="mobile-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="תפריט">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#services">שירותים</a></li>
+      <li><a href="#reviews">ביקורות</a></li>
+      <li><a href="#process">איך זה עובד</a></li>
+      <li><a href="#contact" class="nav-cta">צור קשר</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag">עורך אקדמי מקצועי</div>
+      <h1>העבודה האקדמית שלך<br>ב<em>רמה אחרת לגמרי</em></h1>
+      <p class="hero-desc">עריכה אקדמית מקצועית לסטודנטים — עבודות סמינריוניות, סקירות ספרות, תזות ומאמרים. ליווי צמוד מהטיוטה הראשונה ועד להגשה, עם דגש על איכות, מבנה ושפה אקדמית מדויקת.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/972558859585" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          שלח הודעה בוואטסאפ
+        </a>
+        <a href="#services" class="btn btn-secondary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          מה אני מציע
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="trust-card">
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="trust-text">
+            <h4>ניסיון רב שנים</h4>
+            <p>עריכת מאות עבודות אקדמיות בעברית ובאנגלית</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="trust-text">
+            <h4>דיסקרטיות מלאה</h4>
+            <p>שמירה על פרטיות וסודיות מוחלטת</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="trust-text">
+            <h4>עמידה בזמנים</h4>
+            <p>דדליינים זה דבר קדוש — תמיד בזמן</p>
+          </div>
+        </div>
+      </div>
+      <div class="float-badge">📍 חיפה והקריות</div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-header reveal">
+    <div class="section-tag">השירותים שלי</div>
+    <h2>עריכה אקדמית שמכסה את הכל</h2>
+    <p>כל סוג של עבודה אקדמית, כל תחום — עם תשומת לב לכל פרט</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e5a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+      </div>
+      <h3>עבודות סמינריוניות</h3>
+      <p>עריכה מבנית ולשונית של עבודות סמינריון. בדיקת מקורות, ציטוטים, ביבליוגרפיה בפורמט APA/הרווארד, ושיפור הטיעון האקדמי.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e5a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </div>
+      <h3>סקירות ספרות</h3>
+      <p>בניית סקירת ספרות שיטתית ומקיפה. ארגון מקורות, זיהוי פערים מחקריים, ויצירת תמונה תיאורטית ברורה ומשכנעת.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e5a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </div>
+      <h3>תזות ודיסרטציות</h3>
+      <p>ליווי מקיף של עבודות תזה — מהצעת המחקר ועד המסמך הסופי. עריכה מעמיקה של מתודולוגיה, ממצאים ודיון.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e5a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </div>
+      <h3>עריכה לשונית</h3>
+      <p>הגהה ועריכת שפה ברמה הגבוהה ביותר. ניסוחים אקדמיים מדויקים, תיקוני דקדוק, פיסוק ועקביות סגנונית לאורך כל העבודה.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e5a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <h3>תרגום אקדמי</h3>
+      <p>תרגום מקצועי של אבסטרקטים, מאמרים ומסמכים אקדמיים בין עברית לאנגלית. שמירה על רמת השפה ומונחים מקצועיים.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e5a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <h3>ניתוח נתונים ודוחות</h3>
+      <p>עזרה בעיבוד נתונים, בניית טבלאות וגרפים, והצגת ממצאים בצורה ברורה ומקצועית בעבודות מחקריות.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="reviews">
+  <div class="section-header reveal">
+    <div class="section-tag">מה אומרים עליי</div>
+    <h2>סטודנטים ממליצים</h2>
+    <p>ביקורות מסטודנטים שליוויתי לאורך הדרך</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="testimonial-text">שחר הציל אותי. הגשתי עבודה סמינריונית שחשבתי שהיא בסדר, וקיבלתי בחזרה עם המון הערות. שחר לקח את העבודה, שיפר את המבנה, תיקן את הביבליוגרפיה ועשה סדר. קיבלתי 92.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">ד׳</div>
+        <div class="author-info"><strong>דנה מ.</strong><span>סטודנטית לתואר ראשון, חינוך</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="testimonial-text">הייתי צריך תרגום של אבסטרקט מעברית לאנגלית ברמה גבוהה. שחר עשה עבודה מעולה — המרצה ציינה שהאנגלית מצוינת ומדויקת. ממליץ בחום.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">א׳</div>
+        <div class="author-info"><strong>אלון ר.</strong><span>סטודנט לתואר שני, ביולוגיה</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="testimonial-text">שחר ליווה אותי לאורך כל התזה. מהצעת המחקר דרך סקירת הספרות ועד הדיון. סבלני, מקצועי, ותמיד עומד בזמנים. פשוט אלוף.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">מ׳</div>
+        <div class="author-info"><strong>מיכל ב.</strong><span>סטודנטית לתואר שני, ניהול</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="testimonial-text">עבדתי עם כמה עורכים לפני שחר, ואף אחד לא התקרב לרמה שלו. הוא לא רק מתקן שגיאות — הוא באמת משפר את העבודה ונותן הערות שגורמות לך להבין מה צריך לשנות.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">י׳</div>
+        <div class="author-info"><strong>יואב כ.</strong><span>סטודנט לתואר ראשון, מנהל עסקים</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="testimonial-text">הזמנתי עריכה של עבודה בנושא חינוך וזמן מסך. שחר שיפר את הניסוחים, סידר את המקורות, ואפילו הציע מקורות נוספים שחיזקו את הטיעון. ציון 90!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">ש׳</div>
+        <div class="author-info"><strong>שירה ל.</strong><span>סטודנטית לתואר ראשון, חינוך</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="testimonial-text">ניתוח נתונים פיננסי לעבודת גמר. שחר הכין לי אקסל מסודר עם כל היחסים הפיננסיים, גרפים ומצגת. הכל היה מקצועי ומדויק. שווה כל שקל.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">ע׳</div>
+        <div class="author-info"><strong>עומר ת.</strong><span>סטודנט לתואר ראשון, כלכלה</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="section-header reveal">
+    <div class="section-tag">איך זה עובד</div>
+    <h2>תהליך פשוט, תוצאות מעולות</h2>
+    <p>מהרגע שאתה פונה ועד לעבודה מוגמרת — הכל שקוף ומקצועי</p>
+  </div>
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="step-num">1</div>
+      <div class="step-content"><h3>שלח את העבודה</h3><p>בוואטסאפ או במייל — עם הנחיות, דדליין ודרישות המרצה.</p></div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">2</div>
+      <div class="step-content"><h3>הצעת מחיר מיידית</h3><p>תוך שעות תקבל מחיר ברור ולוח זמנים מוסכם. בלי הפתעות.</p></div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">3</div>
+      <div class="step-content"><h3>עריכה ושיפור</h3><p>אני עובד על העבודה שלך — מבנה, שפה, מקורות, ופורמט. עם עדכונים לאורך הדרך.</p></div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">4</div>
+      <div class="step-content"><h3>קבלת העבודה + תיקונים</h3><p>מקבל עבודה מלוטשת ומוכנה להגשה. סבב תיקונים אחד כלול בשירות.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-section">
+  <div class="pricing-box reveal">
+    <h3>מה כלול בכל שירות?</h3>
+    <p>כל עריכה מגיעה עם ערך מוסף — לא רק תיקוני שגיאות</p>
+    <div class="pricing-features">
+      <span class="pricing-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>עריכה לשונית מלאה</span>
+      <span class="pricing-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>בדיקת מקורות וביבליוגרפיה</span>
+      <span class="pricing-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>שיפור מבנה וטיעון</span>
+      <span class="pricing-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>התאמה לפורמט APA/הרווארד</span>
+      <span class="pricing-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>סבב תיקונים כלול</span>
+    </div>
+    <a href="https://wa.me/972558859585" class="btn btn-primary">קבל הצעת מחיר</a>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="cta-box reveal">
+    <h2>יש לך עבודה להגיש?</h2>
+    <p>שלח לי הודעה עכשיו ותקבל הצעת מחיר תוך שעות. בלי התחייבות.</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/972558859585" class="btn-white">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.52 5.86L0 24l6.335-1.652A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.82a9.78 9.78 0 0 1-5.234-1.517l-.375-.222-3.89 1.013 1.04-3.777-.247-.39A9.766 9.766 0 0 1 2.18 12 9.82 9.82 0 0 1 12 2.18 9.82 9.82 0 0 1 21.82 12 9.82 9.82 0 0 1 12 21.82z"/></svg>
+        WhatsApp — 055-885-9585
+      </a>
+      <a href="mailto:Svandelovich@gmail.com" class="btn-outline-white">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Svandelovich@gmail.com
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-contact">
+    <a href="https://wa.me/972558859585">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      055-885-9585
+    </a>
+    <a href="mailto:Svandelovich@gmail.com">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Svandelovich@gmail.com
+    </a>
+  </div>
+  <p>© 2026 שחר ונדלוביץ׳ — עריכה אקדמית מקצועית | חיפה והקריות</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); document.querySelector('.nav-links')?.classList.remove('open'); }
+    });
+  });
+</script>
+
+</body>
+</html>
